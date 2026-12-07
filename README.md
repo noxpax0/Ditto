@@ -2,15 +2,13 @@
 
 Company of Heroes 2 screen overlay with a clickable monitor switch.
 
-## Download and install
+## Download and run
 
-[Download Ditto v2.25 for Windows](https://github.com/noxpax0/Ditto/releases/download/v2.25/Ditto_CoH2Overlay_Setup_v2.25.zip)
+[Download Ditto.exe — v2.26, Windows 64-bit, 49.1 MB](https://github.com/noxpax0/Ditto/releases/download/v2.26/Ditto.exe)
 
-1. Extract the complete ZIP.
-2. Run **Install CoH2 Overlay.bat**. It installs the overlay and its Python dependencies for your Windows user.
-3. Start **CoH2 + Overlay** from your desktop. Set the game to Windowed mode.
+Double-click **Ditto.exe**. No Python installation, setup wizard, or administrator rights are needed. Start Company of Heroes 2 normally and use Windowed mode. Close the older overlay first with **Ctrl+Alt+Q**.
 
-The ZIP includes the Python source and installer. Existing settings are preserved on update.
+Settings and logs are saved in `%LOCALAPPDATA%\Ditto`. Existing CoH2Overlay settings are copied on first launch when available. Settings survive replacing the EXE. The bundled runtime extracts to a temporary directory while running.
 
 ## Change monitor
 
@@ -22,10 +20,14 @@ Click the red **Switch monitor** button at the bottom-left. Each click cycles to
 - **F8:** hide/show the overlay and button.
 - **Ctrl+Alt+Q:** quit.
 
-If the game traps the pointer on another screen, Alt+Tab first or use the shortcut. Restart the overlay after connecting/disconnecting monitors. The button covers a small part of the bottom-left HUD; F8 hides it when needed.
+If the game traps the pointer on another screen, Alt+Tab first or use the shortcut. Restart after connecting/disconnecting monitors. The button covers a small part of the bottom-left HUD; F8 hides it when needed.
 
-## v2.25 changes
+Optional: `Ditto.exe --game` also launches CoH2 through Steam.
 
-Added the monitor button and keyboard switches, remembered selection, signed desktop coordinates, and 64-bit window-handle signatures. Borderless mode keeps the game on its current screen. MSS capture avoids mixing GPU output numbers and desktop monitor coordinates; performance may differ from the original capture path.
+## Standalone build
 
-Python compilation, native button callbacks, negative window positions, hide/show, one-monitor behavior, cycling, and configuration persistence were tested. Live gameplay was not tested. Recognition remains designed primarily for Ostheer at 1920x1080.
+Unused video codecs, GPU capture libraries, preview libraries, and development modules are excluded. OpenCV uses one worker thread. The screen-analysis engine and monitor switch are retained. Supports 64-bit Windows 10/11.
+
+[Source and build instructions](https://github.com/noxpax0/Ditto/releases/download/v2.26/Ditto-v2.26-source.zip) · [SHA-256 checksum](https://github.com/noxpax0/Ditto/releases/download/v2.26/Ditto.exe.sha256) · [All releases](https://github.com/noxpax0/Ditto/releases)
+
+The packaged EXE passed engine/assets, screen capture, Tk button, bounded capture/render, and saved-monitor checks. Live gameplay has not been tested. Recognition remains designed primarily for Ostheer at 1920x1080.
