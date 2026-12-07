@@ -39,3 +39,11 @@ Isolated tests passed for exclusive-fullscreen pixel rendering, clean-frame capt
 Supports x64 DirectX 11 SDR RGBA/BGRA frames up to 3840x2160. Analysis and layout remain based on 1920x1080 and the original faction recognition. HDR and other graphics APIs are not supported.
 
 [Source and build instructions](https://github.com/noxpax0/Ditto/releases/download/v2.28/Ditto-v2.28-source.zip) · [SHA-256 checksum](https://github.com/noxpax0/Ditto/releases/download/v2.28/Ditto.exe.sha256) · [All releases](https://github.com/noxpax0/Ditto/releases)
+
+## CoH2 TeamLink — separate friends HUD app
+
+[Download CoH2TeamLink.exe — 20.5 MB preview](https://github.com/noxpax0/Ditto/releases/download/teamlink-v1.0-preview/CoH2TeamLink.exe) · [Setup guide](TeamLink.md) · [Source and release](https://github.com/noxpax0/Ditto/releases/tag/teamlink-v1.0-preview)
+
+Share your resource bar and top-right unit icons with up to three friends on a LAN or VPN. Includes separate Resources and Units switches, a Local/Shared mode switch, and an Overlay ON/OFF switch at the bottom centre. Everyone runs the same standalone EXE; one player hosts a room and friends enter the host address and room code.
+
+Shared mode uses real cropped HUD pixels. Local mode shows only this PC’s current HUD, not hidden teammate data. Set the two crops in a match, then enable Capture. This new app has passed automated LAN and isolated DirectX tests; a real two-PC CoH2 session is still unverified. Close Ditto before testing TeamLink.
