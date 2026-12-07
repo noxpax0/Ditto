@@ -1,35 +1,41 @@
 # Ditto
 
-Company of Heroes 2 screen overlay with monitor switching and ON/OFF controls.
+Company of Heroes 2 overlay with **DirectX 11 exclusive-fullscreen support**.
 
-## Download and run
+## Download
 
-[Download Ditto.exe — v2.27, Windows 64-bit](https://github.com/noxpax0/Ditto/releases/download/v2.27/Ditto.exe)
+[Download Ditto.exe — v2.28, Windows x64, 56.9 MB](https://github.com/noxpax0/Ditto/releases/download/v2.28/Ditto.exe)
 
-Close the previous overlay with **Ctrl+Alt+Q**, then double-click **Ditto.exe**. No Python installation, setup wizard, or administrator rights are needed. Do not run the old Python overlay alongside Ditto.
+Close previous Ditto/CoH2Overlay instances, then run **Ditto.exe**. No Python installation or setup wizard is needed. Keep CoH2 in Fullscreen. Ditto waits for the game and hides its launcher after native drawing is confirmed.
 
-## Bottom-centre controls
+When upgrading an already attached native build, restart CoH2 once to load the new component.
 
-- **Blue Switch monitor:** move the overlay to the next monitor.
-- **Green Overlay: ON:** click to turn the overlay off.
-- **Grey Overlay: OFF:** click to turn it back on.
+## In-game controls
 
-The controls stay visible while the overlay is off. Screen analysis pauses while off, and your ON/OFF preference is remembered. The game stays on its current monitor.
+Controls are at the bottom centre and are drawn inside the game frame:
 
-Keyboard: **F8** toggles ON/OFF; **Ctrl+Alt+M** switches monitor; **Ctrl+Alt+G** follows the game; **Ctrl+Alt+Q** quits. Right-click Switch monitor for Follow game.
+- **Blue Game monitor:** indicates that the overlay automatically follows the game's monitor.
+- **Green Overlay: ON / grey Overlay: OFF:** click to toggle analysis and overlay graphics.
+- **F8:** toggle ON/OFF.
+- **Ctrl+Alt+Q:** quit Ditto.
+- **F6 / F7 / F9:** voice, sound, snapshot.
 
-Settings and logs are saved in `%LOCALAPPDATA%\Ditto`. Existing CoH2Overlay settings are copied on first launch when available. Settings survive replacing the EXE. The bundled runtime extracts to a temporary directory while running.
-
-## Fullscreen status
-
-v2.27 leaves the game's display mode, window style, size, and cursor confinement unchanged. It raises its own windows when returning to the game. **Visibility in true exclusive fullscreen is not verified and is not claimed as supported.** Ditto remains a desktop overlay, not a DirectX game hook.
-
-Restart Ditto after connecting/disconnecting monitors. If the game traps the pointer on another screen, Alt+Tab or use the keyboard shortcut. The control bar occupies a small area of the bottom-centre HUD.
+The control bar remains visible while analysis is off. Manual monitor selection is unnecessary in DirectX mode because the overlay is part of the game's frame. The previous desktop renderer and manual monitor switch are available with `Ditto.exe --desktop`.
 
 Optional: `Ditto.exe --game` also launches CoH2 through Steam.
 
-## Build and validation
+## How fullscreen support works
 
-[Source and build instructions](https://github.com/noxpax0/Ditto/releases/download/v2.27/Ditto-v2.27-source.zip) · [SHA-256 checksum](https://github.com/noxpax0/Ditto/releases/download/v2.27/Ditto.exe.sha256) · [All releases](https://github.com/noxpax0/Ditto/releases)
+Ditto loads a bundled native DLL into CoH2 and hooks DirectX Present. It copies completed frame pixels for analysis and composites an RGBA overlay before presentation. It does not inspect gameplay-memory structures or change game files or display settings. Graphics context state is restored after drawing.
 
-Tests passed for bottom-centre positioning, negative screen coordinates, ON/OFF callbacks, controls remaining usable while off, saved state, bundled startup, screen capture, and rendering. Game configuration remained unchanged during tests. Recognition remains designed primarily for Ostheer at 1920x1080.
+The component remains resident but stops drawing when Ditto exits or its heartbeat stops. Restart the game when updating the native component. Settings, logs and the cached native component are under `%LOCALAPPDATA%\Ditto`.
+
+## Validation and limits
+
+Verified in CoH2: DXGI reported exclusive fullscreen, the ON/OFF control was clickable, and the overlay survived an Alt+Enter round trip back to fullscreen. The integration check used a completed-match screen; prolonged match performance has not been stress-tested.
+
+Isolated tests passed for exclusive-fullscreen pixel rendering, clean-frame capture, render-target restoration, swap-chain buffer resizing, and shutdown. The standalone EXE passed its packaged self-test.
+
+Supports x64 DirectX 11 SDR RGBA/BGRA frames up to 3840x2160. Analysis and layout remain based on 1920x1080 and the original faction recognition. HDR and other graphics APIs are not supported.
+
+[Source and build instructions](https://github.com/noxpax0/Ditto/releases/download/v2.28/Ditto-v2.28-source.zip) · [SHA-256 checksum](https://github.com/noxpax0/Ditto/releases/download/v2.28/Ditto.exe.sha256) · [All releases](https://github.com/noxpax0/Ditto/releases)
